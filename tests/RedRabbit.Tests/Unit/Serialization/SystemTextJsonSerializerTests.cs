@@ -5,7 +5,7 @@ using RedRabbit.Infrastructure.Serialization;
 using System.Text;
 using System.Text.Json;
 
-namespace RedRabbit.Tests.Unit.Zerialization;
+namespace RedRabbit.Tests.Unit.Serialization;
 
 public class SystemTextJsonSerializerTests
 {
