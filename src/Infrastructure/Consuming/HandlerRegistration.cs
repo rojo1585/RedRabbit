@@ -72,14 +72,4 @@ internal sealed class HandlerTypeRegistry
     {
         return _lookup.TryGetValue((consumerKey, eventTypeName), out var entry) ? entry : null;
     }
-
-    /// <summary>
-    /// Called by <see cref="RabbitConsumerHostedService"/> at startup.
-    /// Verifies the registry is ready for use.
-    /// Since the registry is populated in the constructor, this is a no-op,
-    /// but it provides a clear lifecycle hook.
-    /// </summary>
-    public void Freeze()
-    {
-    }
 }

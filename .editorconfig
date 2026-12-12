@@ -1,0 +1,71 @@
+﻿root = true
+
+[*]
+charset = utf-8
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+[*.{csproj,props,targets,slnx,config,xml}]
+indent_size = 2
+
+[*.{json,yml,yaml}]
+indent_size = 2
+
+[*.md]
+trim_trailing_whitespace = false
+
+[*.cs]
+charset = utf-8-bom
+
+# --- Code style ---------------------------------------------------------------
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+csharp_prefer_braces = when_multiline:suggestion
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = true:suggestion
+dotnet_style_readonly_field = true:warning
+
+# Unused usings (requires GenerateDocumentationFile, which the library enables)
+dotnet_diagnostic.IDE0005.severity = warning
+# File-scoped namespaces
+dotnet_diagnostic.IDE0161.severity = warning
+# Make field readonly
+dotnet_diagnostic.IDE0044.severity = warning
+
+# --- Analyzers ----------------------------------------------------------------
+# Culture-sensitive string comparisons and formatting
+dotnet_diagnostic.CA1305.severity = error
+dotnet_diagnostic.CA1309.severity = warning
+dotnet_diagnostic.CA1310.severity = error
+# Library code must not capture the synchronization context
+dotnet_diagnostic.CA2007.severity = error
+# Forward the CancellationToken to methods that accept one
+dotnet_diagnostic.CA2016.severity = error
+
+# The handler and publisher APIs name their parameter `@event`; renaming a public
+# parameter breaks callers that use named arguments, and the library targets C# only.
+dotnet_diagnostic.CA1716.severity = none
+
+# Source-generated logging (LoggerMessage) is tracked by RR-P09 (#56); until then
+# these stay as suggestions so they do not fail the build.
+dotnet_diagnostic.CA1848.severity = suggestion
+dotnet_diagnostic.CA1873.severity = suggestion
+
+# Tests: xUnit recommends against ConfigureAwait(false) in test methods.
+[tests/**.cs]
+dotnet_diagnostic.CA2007.severity = none
+# Test names use underscores and test classes are discovered by reflection.
+dotnet_diagnostic.CA1707.severity = none
+dotnet_diagnostic.CA1515.severity = none
+# Test handlers deliberately ignore cancellation to simulate slow or misbehaving handlers.
+dotnet_diagnostic.CA2016.severity = none
+dotnet_diagnostic.CA2027.severity = suggestion
+# Style-only rules that add noise to test fixtures and doubles.
+dotnet_diagnostic.CA1711.severity = suggestion
+dotnet_diagnostic.CA1822.severity = suggestion
+dotnet_diagnostic.CA1852.severity = suggestion
+dotnet_diagnostic.CA2263.severity = suggestion

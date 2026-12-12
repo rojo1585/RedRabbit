@@ -1,4 +1,5 @@
 # Builds, tests (unit + integration with Testcontainers) and packs on every push/PR to main.
+# Tests run on net8.0, net9.0 and net10.0 against each RabbitMQ version in the matrix.
 # Publishing to nuget.org is done on demand by publish.yml (version tag or manual run).
 
 name: .NET
@@ -19,7 +20,22 @@ concurrency:
 
 jobs:
   build:
+    name: Test (RabbitMQ ${{ matrix.rabbitmq }})
     runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - rabbitmq: "3.13"
+            image: rabbitmq:3.13-management-alpine
+            primary: true
+          - rabbitmq: "4.x"
+            image: rabbitmq:4-management-alpine
+            primary: false
+
+    env:
+      REDRABBIT_TEST_RABBITMQ_IMAGE: ${{ matrix.image }}
 
     steps:
     - uses: actions/checkout@v7
@@ -38,13 +54,40 @@ jobs:
     - name: Build
       run: dotnet build src/RedRabbit.slnx --no-restore --configuration Release
 
+    # Runs every target framework of the test project (net8.0, net9.0, net10.0).
     - name: Test
-      run: dotnet test src/RedRabbit.slnx --no-build --configuration Release --verbosity normal
+      run: >
+        dotnet test src/RedRabbit.slnx --no-build --configuration Release
+        --logger "trx;LogFilePrefix=results"
+        --results-directory TestResults
+        --collect:"XPlat Code Coverage"
+
+    - name: Coverage summary
+      if: matrix.primary && always()
+      run: |
+        dotnet tool install --global dotnet-reportgenerator-globaltool
+        reportgenerator \
+          -reports:"TestResults/**/coverage.cobertura.xml" \
+          -targetdir:coverage \
+          -reporttypes:"MarkdownSummaryGithub;Cobertura" \
+          -assemblyfilters:"+RedRabbit"
+        cat coverage/SummaryGithub.md >> "$GITHUB_STEP_SUMMARY"
+
+    - name: Upload test results
+      if: always()
+      uses: actions/upload-artifact@v7
+      with:
+        name: test-results-rabbitmq-${{ matrix.rabbitmq }}
+        path: |
+          TestResults/**/*.trx
+          coverage/
 
     - name: Pack
+      if: matrix.primary
       run: dotnet pack src/RedRabbit.csproj --no-build --configuration Release --output artifacts
 
     - name: Upload package
+      if: matrix.primary
       uses: actions/upload-artifact@v7
       with:
         name: nuget-package

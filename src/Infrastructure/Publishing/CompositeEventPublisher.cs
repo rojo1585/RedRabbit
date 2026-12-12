@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using System.Globalization;
 using RedRabbit.Abstractions;
 using RedRabbit.Configuration;
 using RedRabbit.Diagnostics;
@@ -48,7 +49,7 @@ internal sealed class CompositeEventPublisher : IEventPublisher, IBatchEventPubl
         {
             _producers[config.ServiceKey] = CreatePublisher(config, connectionRegistry, serializer, loggerFactory, metrics);
 
-            _logger.LogDebug("Registered producer '{Key}' → exchange '{Exchange}' on connection '{Connection}' (pool={PoolSize})", config.ServiceKey, config.ExchangeName, config.ConnectionName, config.ChannelPoolSize > 0 ? config.ChannelPoolSize.ToString() : "off");
+            _logger.LogDebug("Registered producer '{Key}' → exchange '{Exchange}' on connection '{Connection}' (pool={PoolSize})", config.ServiceKey, config.ExchangeName, config.ConnectionName, config.ChannelPoolSize > 0 ? config.ChannelPoolSize.ToString(CultureInfo.InvariantCulture) : "off");
         }
 
         if (_producers.Count == 1)

@@ -1,6 +1,7 @@
 ﻿using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Exceptions;
+using System.Globalization;
 using RedRabbit.Abstractions;
 using RedRabbit.Configuration;
 using RedRabbit.Diagnostics;
@@ -649,7 +650,7 @@ internal sealed class NamedRabbitPublisher : IAsyncDisposable
                 [MessageHeaders.PublishedAt] = now.ToString("O"),
                 [MessageHeaders.PublisherName] = _producerKey,
                 [MessageHeaders.EventType] = eventTypeName,
-                [MessageHeaders.EventVersion] = eventVersion.ToString(),
+                [MessageHeaders.EventVersion] = eventVersion.ToString(CultureInfo.InvariantCulture),
             },
         };
 

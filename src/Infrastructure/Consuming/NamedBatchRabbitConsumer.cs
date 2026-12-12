@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using RabbitMQ.Client.Exceptions;
+using System.Globalization;
 using RedRabbit.Abstractions;
 using RedRabbit.Configuration;
 using RedRabbit.Diagnostics;
@@ -242,7 +243,7 @@ internal sealed class NamedBatchRabbitConsumer : IAsyncDisposable
             _logger.LogWarning(ex, "[BatchConsumer:{Key}] BasicCancelAsync failed during graceful drain", _consumerKey);
         }
 
-        if (await Task.WhenAny(dispatchTask, Task.Delay(_options.ShutdownDrainTimeout)).ConfigureAwait(false) == dispatchTask)
+        if (await dispatchTask.CompletesWithinAsync(_options.ShutdownDrainTimeout).ConfigureAwait(false))
         {
             _logger.LogInformation("[BatchConsumer:{Key}] All buffered messages processed during graceful drain.", _consumerKey);
             return;
@@ -254,7 +255,7 @@ internal sealed class NamedBatchRabbitConsumer : IAsyncDisposable
         catch (ObjectDisposedException) { }
 
         // The loop now abandons the in-flight batch and requeues the rest — only NACKs left to send.
-        if (await Task.WhenAny(dispatchTask, Task.Delay(AbandonGracePeriod)).ConfigureAwait(false) != dispatchTask)
+        if (!await dispatchTask.CompletesWithinAsync(AbandonGracePeriod).ConfigureAwait(false))
             _logger.LogWarning("[BatchConsumer:{Key}] Dispatch loop did not finish within {Grace}s after cancellation; closing the channel (the broker will requeue unacked messages).", _consumerKey, AbandonGracePeriod.TotalSeconds);
     }
 
@@ -875,7 +876,7 @@ internal sealed class NamedBatchRabbitConsumer : IAsyncDisposable
     {
         var props = ToBasicProperties(properties);
         props.Headers ??= new Dictionary<string, object?>();
-        props.Headers[MessageHeaders.DeliveryCount] = (ExtractRetryCount(properties) + 1).ToString();
+        props.Headers[MessageHeaders.DeliveryCount] = (ExtractRetryCount(properties) + 1).ToString(CultureInfo.InvariantCulture);
 
         return _retryPublisher!.PublishAsync(body, props, delay);
     }
@@ -1030,7 +1031,7 @@ internal sealed class NamedBatchRabbitConsumer : IAsyncDisposable
         await TopologyDeclarator.DeclareConsumerTopologyAsync(channel, _options, _logger, cancellationToken)
             .ConfigureAwait(false);
     }
-    private int ExtractRetryCount(IReadOnlyBasicProperties properties)
+    private static int ExtractRetryCount(IReadOnlyBasicProperties properties)
     {
         var countStr = GetHeaderString(properties, MessageHeaders.DeliveryCount);
         if (countStr is not null && int.TryParse(countStr, out var count) && count >= 0)
@@ -1130,7 +1131,7 @@ internal sealed class NamedBatchRabbitConsumer : IAsyncDisposable
 
         foreach (var (key, value) in headers)
         {
-            if (key.StartsWith("x-")) continue;
+            if (key.StartsWith("x-", StringComparison.Ordinal)) continue;
 
             var strValue = value switch
             {

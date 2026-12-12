@@ -40,8 +40,6 @@ internal sealed class RabbitConsumerHostedService(RabbitConnectionRegistry _conn
             return;
         }
 
-        _handlerRegistry.Freeze();
-
         _logger.LogInformation("Starting {Count} consumer(s)...", _consumerConfigs.Count);
 
         var consumers = new List<IAsyncDisposable>(_consumerConfigs.Count);

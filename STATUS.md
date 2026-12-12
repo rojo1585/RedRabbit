@@ -17,12 +17,11 @@ This page describes the current state of RedRabbit: how mature it is, what has b
 
 ## What is verified
 
-- **221 automated tests**, run on every pull request and on `main` by GitHub Actions:
+- **220 automated tests**, run on every pull request and on `main` by GitHub Actions on `net8.0`, `net9.0` and `net10.0`:
   - unit tests for configuration validation, retry policy, versioning, serialization, TLS validation, shutdown budget and handler execution;
   - integration tests against a real RabbitMQ in Docker (Testcontainers) covering publish/consume round trips, publisher confirms, multiple connections, retries and dead-lettering (exact attempt counts), batch consumers, event upgrades and graceful shutdown.
-- **Build:** the package targets `net8.0`, `net9.0` and `net10.0` and builds with zero warnings (warnings are treated as errors).
-- **Test runtime:** tests run on .NET 8 only. The `net9.0` and `net10.0` builds are compiled but not exercised by the test suite.
-- **Broker version:** integration tests use **RabbitMQ 3.13**. RabbitMQ 4.x has not been tested.
+- **Build:** the package targets `net8.0`, `net9.0` and `net10.0` and builds with zero warnings (warnings are treated as errors), with the recommended .NET analyzers enabled. The public API is tracked with `PublicApiAnalyzers`, so an unrecorded API change fails the build.
+- **Broker version:** integration tests run against **RabbitMQ 3.13** and the latest **RabbitMQ 4.x** (`rabbitmq:4-management-alpine`).
 
 Not verified: throughput and latency under load (no benchmarks are published), long-running soak tests, and behaviour against clustered brokers.
 
@@ -78,8 +77,6 @@ These are known and current. Some are design decisions, others are candidates fo
 
 ## Planned
 
-- Track the public API automatically so breaking changes are caught in CI.
-- Run the test suite on .NET 10 and against RabbitMQ 4.x.
 - Declare producer topology once per connection instead of on every publish.
 - Signal reconnection instead of polling it.
 - Source-generated logging, with per-message logs moved to `Debug`.

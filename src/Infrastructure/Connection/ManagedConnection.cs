@@ -39,6 +39,8 @@ namespace RedRabbit.Infrastructure.Connection;
 /// </param>
 internal sealed class ManagedConnection(string _name, RabbitConnectionOptions _options, ILogger<ManagedConnection> _logger) : IAsyncDisposable
 {
+    private static readonly TimeSpan LoopStopTimeout = TimeSpan.FromSeconds(2);
+
     private readonly object _lock = new();
     private IConnection? _connection;
     private TaskCompletionSource<bool>? _connectionClosedTcs;
@@ -385,18 +387,8 @@ internal sealed class ManagedConnection(string _name, RabbitConnectionOptions _o
         {
             _loopCts.Cancel();
 
-            if (_loopTask is not null)
-            {
-                try
-                {
-                    await Task.WhenAny(_loopTask, Task.Delay(2000)).ConfigureAwait(false);
-                }
-                catch (OperationCanceledException) { }
-                catch (Exception ex)
-                {
-                    _logger.LogDebug(ex, "[{Name}] Error waiting for loop to stop", Name);
-                }
-            }
+            if (_loopTask is not null && !await _loopTask.CompletesWithinAsync(LoopStopTimeout).ConfigureAwait(false))
+                _logger.LogDebug("[{Name}] Connection loop did not stop within {Timeout}s", Name, LoopStopTimeout.TotalSeconds);
 
             _loopCts.Dispose();
         }

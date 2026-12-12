@@ -68,7 +68,7 @@ public sealed record RabbitConsumerOptions
     /// Not applicable when <see cref="EnableBatchConsumer"/> is true — batch consumers
     /// process one batch at a time.
     /// </remarks>
-    public int MaxConcurrentHandlers { get; init; } = 0;
+    public int MaxConcurrentHandlers { get; init; }
 
     /// <summary>
     /// Maximum time to wait for in-flight handlers to complete during graceful shutdown
