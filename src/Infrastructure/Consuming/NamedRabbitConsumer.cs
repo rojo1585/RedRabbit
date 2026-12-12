@@ -3,6 +3,7 @@ using Microsoft.Extensions.Logging;
 using RabbitMQ.Client;
 using RabbitMQ.Client.Events;
 using RabbitMQ.Client.Exceptions;
+using System.Globalization;
 using RedRabbit.Abstractions;
 using RedRabbit.Configuration;
 using RedRabbit.Diagnostics;
@@ -780,7 +781,7 @@ internal sealed class NamedRabbitConsumer : IAsyncDisposable
     {
         var props = ToBasicProperties(properties);
         props.Headers ??= new Dictionary<string, object?>();
-        props.Headers[MessageHeaders.DeliveryCount] = (ExtractRetryCount(properties) + 1).ToString();
+        props.Headers[MessageHeaders.DeliveryCount] = (ExtractRetryCount(properties) + 1).ToString(CultureInfo.InvariantCulture);
 
         return _retryPublisher!.PublishAsync(body, props, delay);
     }
@@ -824,7 +825,7 @@ internal sealed class NamedRabbitConsumer : IAsyncDisposable
         }
     }
 
-    private int ExtractRetryCount(IReadOnlyBasicProperties properties)
+    private static int ExtractRetryCount(IReadOnlyBasicProperties properties)
     {
         var countStr = GetHeaderString(properties, MessageHeaders.DeliveryCount);
         if (countStr is not null && int.TryParse(countStr, out var count) && count >= 0)
@@ -931,7 +932,7 @@ internal sealed class NamedRabbitConsumer : IAsyncDisposable
 
         foreach (var (key, value) in headers)
         {
-            if (key.StartsWith("x-")) continue;
+            if (key.StartsWith("x-", StringComparison.Ordinal)) continue;
 
             var strValue = value switch
             {

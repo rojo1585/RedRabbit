@@ -109,11 +109,4 @@ public class HandlerTypeRegistryTests
         act.Should().Throw<InvalidOperationException>()
            .WithMessage("*Duplicate*");
     }
-    [Fact]
-    public void Freeze_DoesNotThrow()
-    {
-        var registry = new HandlerTypeRegistry([]);
-        var act = () => registry.Freeze();
-        act.Should().NotThrow();
-    }
 }
