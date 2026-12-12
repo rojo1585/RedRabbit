@@ -10,12 +10,23 @@ namespace RedRabbit.Tests.Integration;
 /// Shared RabbitMQ container fixture for integration tests.
 /// The container is started once and shared across all tests in the collection.
 /// </summary>
+/// <remarks>
+/// The broker image defaults to <see cref="DefaultImage"/> and can be overridden with the
+/// <c>REDRABBIT_TEST_RABBITMQ_IMAGE</c> environment variable (CI runs the suite against several
+/// RabbitMQ versions this way).
+/// </remarks>
 public sealed class RabbitMqFixture : IAsyncLifetime
 {
+    public const string DefaultImage = "rabbitmq:3.13-management-alpine";
+    public const string ImageEnvironmentVariable = "REDRABBIT_TEST_RABBITMQ_IMAGE";
+
     private const string TestUserName = "testuser";
     private const string TestPassword = "testpass";
 
-    private readonly RabbitMqContainer _container = new RabbitMqBuilder("rabbitmq:3.13-management-alpine")
+    public static string Image { get; } =
+        Environment.GetEnvironmentVariable(ImageEnvironmentVariable) is { Length: > 0 } image ? image : DefaultImage;
+
+    private readonly RabbitMqContainer _container = new RabbitMqBuilder(Image)
      .WithUsername(TestUserName)
      .WithPassword(TestPassword)
      .WithWaitStrategy(Wait.ForUnixContainer().UntilMessageIsLogged("Server startup complete"))

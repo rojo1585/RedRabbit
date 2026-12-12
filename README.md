@@ -36,7 +36,7 @@ RedRabbit is a thin, opinionated layer over `RabbitMQ.Client` 7 for applications
 dotnet add package RedRabbit
 ```
 
-Requirements: .NET 8, 9 or 10 and the generic host (`Microsoft.Extensions.Hosting`). Integration tests run against RabbitMQ 3.13.
+Requirements: .NET 8, 9 or 10 and the generic host (`Microsoft.Extensions.Hosting`). Integration tests run against RabbitMQ 3.13 and 4.x.
 
 ---
 
