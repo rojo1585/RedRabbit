@@ -1,0 +1,421 @@
+#nullable enable
+RedRabbit.Abstractions.DeadLetterMessage
+RedRabbit.Abstractions.DeadLetterMessage.ConsumerKey.get -> string!
+RedRabbit.Abstractions.DeadLetterMessage.ConsumerKey.init -> void
+RedRabbit.Abstractions.DeadLetterMessage.CorrelationId.get -> string?
+RedRabbit.Abstractions.DeadLetterMessage.CorrelationId.init -> void
+RedRabbit.Abstractions.DeadLetterMessage.DeadLetterMessage() -> void
+RedRabbit.Abstractions.DeadLetterMessage.DeadLetteredAt.get -> System.DateTime
+RedRabbit.Abstractions.DeadLetterMessage.DeadLetteredAt.init -> void
+RedRabbit.Abstractions.DeadLetterMessage.ExceptionMessage.get -> string?
+RedRabbit.Abstractions.DeadLetterMessage.ExceptionMessage.init -> void
+RedRabbit.Abstractions.DeadLetterMessage.ExceptionType.get -> string?
+RedRabbit.Abstractions.DeadLetterMessage.ExceptionType.init -> void
+RedRabbit.Abstractions.DeadLetterMessage.MessageId.get -> string?
+RedRabbit.Abstractions.DeadLetterMessage.MessageId.init -> void
+RedRabbit.Abstractions.DeadLetterMessage.OriginalBody.get -> System.ReadOnlyMemory<byte>
+RedRabbit.Abstractions.DeadLetterMessage.OriginalBody.init -> void
+RedRabbit.Abstractions.DeadLetterMessage.OriginalExchange.get -> string!
+RedRabbit.Abstractions.DeadLetterMessage.OriginalExchange.init -> void
+RedRabbit.Abstractions.DeadLetterMessage.OriginalRoutingKey.get -> string!
+RedRabbit.Abstractions.DeadLetterMessage.OriginalRoutingKey.init -> void
+RedRabbit.Abstractions.DeadLetterMessage.RetryCount.get -> int
+RedRabbit.Abstractions.DeadLetterMessage.RetryCount.init -> void
+RedRabbit.Abstractions.IBatchEventPublisher
+RedRabbit.Abstractions.IBatchEventPublisher.PublishBatchAsync<TEvent>(System.Collections.Generic.IEnumerable<TEvent!>! events, RedRabbit.Abstractions.PublishOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RedRabbit.Abstractions.IBatchRabbitHandler<TEvent>
+RedRabbit.Abstractions.IBatchRabbitHandler<TEvent>.HandleBatchAsync(System.Collections.Generic.IReadOnlyList<TEvent!>! events, System.Collections.Generic.IReadOnlyList<RedRabbit.Abstractions.MessageContext!>! contexts, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RedRabbit.Abstractions.IDeadLetterHandler
+RedRabbit.Abstractions.IDeadLetterHandler.ConsumerKey.get -> string!
+RedRabbit.Abstractions.IDeadLetterHandler.HandleAsync(RedRabbit.Abstractions.DeadLetterMessage! message, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RedRabbit.Abstractions.IEventPublisher
+RedRabbit.Abstractions.IEventPublisher.PublishAsync<TEvent>(TEvent! event, RedRabbit.Abstractions.PublishOptions? options = null, System.Threading.CancellationToken cancellationToken = default(System.Threading.CancellationToken)) -> System.Threading.Tasks.Task!
+RedRabbit.Abstractions.IEventUpgrader<TFrom, TTo>
+RedRabbit.Abstractions.IEventUpgrader<TFrom, TTo>.EventName.get -> string!
+RedRabbit.Abstractions.IEventUpgrader<TFrom, TTo>.FromVersion.get -> int
+RedRabbit.Abstractions.IEventUpgrader<TFrom, TTo>.ToVersion.get -> int
+RedRabbit.Abstractions.IEventUpgrader<TFrom, TTo>.Upgrade(TFrom! source) -> TTo!
+RedRabbit.Abstractions.IIntegrationEvent
+RedRabbit.Abstractions.IMessageSerializer
+RedRabbit.Abstractions.IMessageSerializer.ContentType.get -> string!
+RedRabbit.Abstractions.IMessageSerializer.Deserialize(System.ReadOnlyMemory<byte> data, System.Type! type) -> object?
+RedRabbit.Abstractions.IMessageSerializer.Deserialize<T>(System.ReadOnlyMemory<byte> data) -> T?
+RedRabbit.Abstractions.IMessageSerializer.Serialize<T>(T message) -> System.ReadOnlyMemory<byte>
+RedRabbit.Abstractions.IMessageSerializer.Serialize<T>(T message, string! eventTypeName, int eventVersion) -> System.ReadOnlyMemory<byte>
+RedRabbit.Abstractions.IRabbitConnectionRegistry
+RedRabbit.Abstractions.IRabbitConnectionRegistry.GetAllConnectionStates() -> System.Collections.Generic.IReadOnlyDictionary<string!, bool>!
+RedRabbit.Abstractions.IRabbitConnectionRegistry.IsConnected(string! connectionName) -> bool
+RedRabbit.Abstractions.IRabbitHandler<TEvent>
+RedRabbit.Abstractions.IRabbitHandler<TEvent>.HandleAsync(TEvent! event, RedRabbit.Abstractions.MessageContext! context, System.Threading.CancellationToken cancellationToken) -> System.Threading.Tasks.Task!
+RedRabbit.Abstractions.MessageContext
+RedRabbit.Abstractions.MessageContext.ConsumerTag.get -> string?
+RedRabbit.Abstractions.MessageContext.ConsumerTag.init -> void
+RedRabbit.Abstractions.MessageContext.CorrelationId.get -> string?
+RedRabbit.Abstractions.MessageContext.CorrelationId.init -> void
+RedRabbit.Abstractions.MessageContext.DeliveryTag.get -> ulong
+RedRabbit.Abstractions.MessageContext.DeliveryTag.init -> void
+RedRabbit.Abstractions.MessageContext.Exchange.get -> string!
+RedRabbit.Abstractions.MessageContext.Exchange.init -> void
+RedRabbit.Abstractions.MessageContext.Headers.get -> System.Collections.Generic.IReadOnlyDictionary<string!, string!>!
+RedRabbit.Abstractions.MessageContext.Headers.init -> void
+RedRabbit.Abstractions.MessageContext.MessageContext() -> void
+RedRabbit.Abstractions.MessageContext.MessageId.get -> string?
+RedRabbit.Abstractions.MessageContext.MessageId.init -> void
+RedRabbit.Abstractions.MessageContext.PublishedAt.get -> System.DateTime?
+RedRabbit.Abstractions.MessageContext.PublishedAt.init -> void
+RedRabbit.Abstractions.MessageContext.PublisherName.get -> string?
+RedRabbit.Abstractions.MessageContext.PublisherName.init -> void
+RedRabbit.Abstractions.MessageContext.Redelivered.get -> bool
+RedRabbit.Abstractions.MessageContext.Redelivered.init -> void
+RedRabbit.Abstractions.MessageContext.RetryCount.get -> int
+RedRabbit.Abstractions.MessageContext.RetryCount.init -> void
+RedRabbit.Abstractions.MessageContext.RoutingKey.get -> string!
+RedRabbit.Abstractions.MessageContext.RoutingKey.init -> void
+RedRabbit.Abstractions.MessageEnvelope
+RedRabbit.Abstractions.MessageEnvelope.CorrelationId.get -> string?
+RedRabbit.Abstractions.MessageEnvelope.CorrelationId.init -> void
+RedRabbit.Abstractions.MessageEnvelope.EventType.get -> string!
+RedRabbit.Abstractions.MessageEnvelope.EventType.init -> void
+RedRabbit.Abstractions.MessageEnvelope.EventVersion.get -> int
+RedRabbit.Abstractions.MessageEnvelope.EventVersion.init -> void
+RedRabbit.Abstractions.MessageEnvelope.MessageEnvelope() -> void
+RedRabbit.Abstractions.MessageEnvelope.MessageId.get -> string?
+RedRabbit.Abstractions.MessageEnvelope.MessageId.init -> void
+RedRabbit.Abstractions.MessageEnvelope.Payload.get -> object?
+RedRabbit.Abstractions.MessageEnvelope.Payload.init -> void
+RedRabbit.Abstractions.MessageEnvelope.PublishedAt.get -> System.DateTime?
+RedRabbit.Abstractions.MessageEnvelope.PublishedAt.init -> void
+RedRabbit.Abstractions.MessageEnvelope.PublisherName.get -> string?
+RedRabbit.Abstractions.MessageEnvelope.PublisherName.init -> void
+RedRabbit.Abstractions.PublishOptions
+RedRabbit.Abstractions.PublishOptions.<Clone>$() -> RedRabbit.Abstractions.PublishOptions!
+RedRabbit.Abstractions.PublishOptions.CorrelationId.get -> string?
+RedRabbit.Abstractions.PublishOptions.CorrelationId.init -> void
+RedRabbit.Abstractions.PublishOptions.Deconstruct(out string? ProducerKey, out string? CorrelationId, out string? RoutingKey) -> void
+RedRabbit.Abstractions.PublishOptions.Equals(RedRabbit.Abstractions.PublishOptions? other) -> bool
+RedRabbit.Abstractions.PublishOptions.ProducerKey.get -> string?
+RedRabbit.Abstractions.PublishOptions.ProducerKey.init -> void
+RedRabbit.Abstractions.PublishOptions.PublishOptions(string? ProducerKey = null, string? CorrelationId = null, string? RoutingKey = null) -> void
+RedRabbit.Abstractions.PublishOptions.RoutingKey.get -> string?
+RedRabbit.Abstractions.PublishOptions.RoutingKey.init -> void
+RedRabbit.Configuration.DeadLetterOptions
+RedRabbit.Configuration.DeadLetterOptions.AutoDeclare.get -> bool
+RedRabbit.Configuration.DeadLetterOptions.AutoDeclare.init -> void
+RedRabbit.Configuration.DeadLetterOptions.DeadLetterOptions() -> void
+RedRabbit.Configuration.DeadLetterOptions.ExchangeArguments.get -> System.Collections.Generic.Dictionary<string!, object?>?
+RedRabbit.Configuration.DeadLetterOptions.ExchangeArguments.init -> void
+RedRabbit.Configuration.DeadLetterOptions.ExchangeName.get -> string?
+RedRabbit.Configuration.DeadLetterOptions.ExchangeName.init -> void
+RedRabbit.Configuration.DeadLetterOptions.ExchangeType.get -> string!
+RedRabbit.Configuration.DeadLetterOptions.ExchangeType.init -> void
+RedRabbit.Configuration.DeadLetterOptions.QueueArguments.get -> System.Collections.Generic.Dictionary<string!, object?>?
+RedRabbit.Configuration.DeadLetterOptions.QueueArguments.init -> void
+RedRabbit.Configuration.DeadLetterOptions.QueueName.get -> string?
+RedRabbit.Configuration.DeadLetterOptions.QueueName.init -> void
+RedRabbit.Configuration.DeadLetterOptions.RoutingKey.get -> string!
+RedRabbit.Configuration.DeadLetterOptions.RoutingKey.init -> void
+RedRabbit.Configuration.RabbitConnectionOptions
+RedRabbit.Configuration.RabbitConnectionOptions.ConnectionTimeoutSeconds.get -> int
+RedRabbit.Configuration.RabbitConnectionOptions.ConnectionTimeoutSeconds.init -> void
+RedRabbit.Configuration.RabbitConnectionOptions.HostName.get -> string!
+RedRabbit.Configuration.RabbitConnectionOptions.HostName.init -> void
+RedRabbit.Configuration.RabbitConnectionOptions.MaxBackoffSeconds.get -> int
+RedRabbit.Configuration.RabbitConnectionOptions.MaxBackoffSeconds.init -> void
+RedRabbit.Configuration.RabbitConnectionOptions.Password.get -> string!
+RedRabbit.Configuration.RabbitConnectionOptions.Password.init -> void
+RedRabbit.Configuration.RabbitConnectionOptions.Port.get -> int
+RedRabbit.Configuration.RabbitConnectionOptions.Port.init -> void
+RedRabbit.Configuration.RabbitConnectionOptions.RabbitConnectionOptions() -> void
+RedRabbit.Configuration.RabbitConnectionOptions.RequestedHeartbeatSeconds.get -> int
+RedRabbit.Configuration.RabbitConnectionOptions.RequestedHeartbeatSeconds.init -> void
+RedRabbit.Configuration.RabbitConnectionOptions.Tls.get -> RedRabbit.Configuration.TlsOptions?
+RedRabbit.Configuration.RabbitConnectionOptions.Tls.init -> void
+RedRabbit.Configuration.RabbitConnectionOptions.UserName.get -> string!
+RedRabbit.Configuration.RabbitConnectionOptions.UserName.init -> void
+RedRabbit.Configuration.RabbitConnectionOptions.VirtualHost.get -> string!
+RedRabbit.Configuration.RabbitConnectionOptions.VirtualHost.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions
+RedRabbit.Configuration.RabbitConsumerOptions.<Clone>$() -> RedRabbit.Configuration.RabbitConsumerOptions!
+RedRabbit.Configuration.RabbitConsumerOptions.AutoDeclareTopology.get -> bool
+RedRabbit.Configuration.RabbitConsumerOptions.AutoDeclareTopology.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.BatchSize.get -> int
+RedRabbit.Configuration.RabbitConsumerOptions.BatchSize.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.BatchTimeoutMs.get -> int
+RedRabbit.Configuration.RabbitConsumerOptions.BatchTimeoutMs.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.ConnectionName.get -> string!
+RedRabbit.Configuration.RabbitConsumerOptions.ConnectionName.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.ConsumerTag.get -> string?
+RedRabbit.Configuration.RabbitConsumerOptions.ConsumerTag.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.DeadLetter.get -> RedRabbit.Configuration.DeadLetterOptions?
+RedRabbit.Configuration.RabbitConsumerOptions.DeadLetter.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.DeadLetterExchangeName.get -> string?
+RedRabbit.Configuration.RabbitConsumerOptions.DeadLetterExchangeName.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.DeadLetterQueueName.get -> string?
+RedRabbit.Configuration.RabbitConsumerOptions.DeadLetterQueueName.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.EnableBatchConsumer.get -> bool
+RedRabbit.Configuration.RabbitConsumerOptions.EnableBatchConsumer.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.EnableDeadLetter.get -> bool
+RedRabbit.Configuration.RabbitConsumerOptions.EnableDeadLetter.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.EnableRetry.get -> bool
+RedRabbit.Configuration.RabbitConsumerOptions.EnableRetry.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.Equals(RedRabbit.Configuration.RabbitConsumerOptions? other) -> bool
+RedRabbit.Configuration.RabbitConsumerOptions.ExchangeName.get -> string!
+RedRabbit.Configuration.RabbitConsumerOptions.ExchangeName.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.ExchangeType.get -> string!
+RedRabbit.Configuration.RabbitConsumerOptions.ExchangeType.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.MaxConcurrentHandlers.get -> int
+RedRabbit.Configuration.RabbitConsumerOptions.MaxConcurrentHandlers.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.MaxRetries.get -> int
+RedRabbit.Configuration.RabbitConsumerOptions.MaxRetries.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.MessageTtl.get -> System.TimeSpan?
+RedRabbit.Configuration.RabbitConsumerOptions.MessageTtl.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.PrefetchCount.get -> ushort
+RedRabbit.Configuration.RabbitConsumerOptions.PrefetchCount.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.QueueArguments.get -> System.Collections.Generic.Dictionary<string!, object?>?
+RedRabbit.Configuration.RabbitConsumerOptions.QueueArguments.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.QueueName.get -> string!
+RedRabbit.Configuration.RabbitConsumerOptions.QueueName.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.RabbitConsumerOptions() -> void
+RedRabbit.Configuration.RabbitConsumerOptions.RetryDelays.get -> System.TimeSpan[]?
+RedRabbit.Configuration.RabbitConsumerOptions.RetryDelays.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.RoutingKey.get -> string!
+RedRabbit.Configuration.RabbitConsumerOptions.RoutingKey.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.ServiceKey.get -> string!
+RedRabbit.Configuration.RabbitConsumerOptions.ServiceKey.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.ShutdownDrainTimeout.get -> System.TimeSpan
+RedRabbit.Configuration.RabbitConsumerOptions.ShutdownDrainTimeout.init -> void
+RedRabbit.Configuration.RabbitConsumerOptions.SingleActiveConsumer.get -> bool
+RedRabbit.Configuration.RabbitConsumerOptions.SingleActiveConsumer.init -> void
+RedRabbit.Configuration.RabbitMqArgs
+RedRabbit.Configuration.RabbitMqArgs.OverflowBehaviors
+RedRabbit.Configuration.RabbitMqArgs.QueueTypes
+RedRabbit.Configuration.RabbitMqSettings
+RedRabbit.Configuration.RabbitMqSettings.Connections.get -> System.Collections.Generic.Dictionary<string!, RedRabbit.Configuration.RabbitConnectionOptions!>!
+RedRabbit.Configuration.RabbitMqSettings.Connections.set -> void
+RedRabbit.Configuration.RabbitMqSettings.Consumers.get -> System.Collections.Generic.List<RedRabbit.Configuration.RabbitConsumerOptions!>!
+RedRabbit.Configuration.RabbitMqSettings.Consumers.set -> void
+RedRabbit.Configuration.RabbitMqSettings.InstrumentationName.get -> string?
+RedRabbit.Configuration.RabbitMqSettings.InstrumentationName.set -> void
+RedRabbit.Configuration.RabbitMqSettings.Producers.get -> System.Collections.Generic.List<RedRabbit.Configuration.RabbitProducerOptions!>!
+RedRabbit.Configuration.RabbitMqSettings.Producers.set -> void
+RedRabbit.Configuration.RabbitMqSettings.RabbitMqSettings() -> void
+RedRabbit.Configuration.RabbitProducerOptions
+RedRabbit.Configuration.RabbitProducerOptions.AutoDeclareTopology.get -> bool
+RedRabbit.Configuration.RabbitProducerOptions.AutoDeclareTopology.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.ChannelPoolSize.get -> int
+RedRabbit.Configuration.RabbitProducerOptions.ChannelPoolSize.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.ConnectionName.get -> string!
+RedRabbit.Configuration.RabbitProducerOptions.ConnectionName.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.EnablePublisherConfirms.get -> bool
+RedRabbit.Configuration.RabbitProducerOptions.EnablePublisherConfirms.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.ExchangeArguments.get -> System.Collections.Generic.Dictionary<string!, object?>?
+RedRabbit.Configuration.RabbitProducerOptions.ExchangeArguments.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.ExchangeName.get -> string!
+RedRabbit.Configuration.RabbitProducerOptions.ExchangeName.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.ExchangeType.get -> string!
+RedRabbit.Configuration.RabbitProducerOptions.ExchangeType.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.Mandatory.get -> bool
+RedRabbit.Configuration.RabbitProducerOptions.Mandatory.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.Persistent.get -> bool
+RedRabbit.Configuration.RabbitProducerOptions.Persistent.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.PublishConfirmTimeoutMs.get -> int
+RedRabbit.Configuration.RabbitProducerOptions.PublishConfirmTimeoutMs.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.RabbitProducerOptions() -> void
+RedRabbit.Configuration.RabbitProducerOptions.RoutingKey.get -> string!
+RedRabbit.Configuration.RabbitProducerOptions.RoutingKey.init -> void
+RedRabbit.Configuration.RabbitProducerOptions.ServiceKey.get -> string!
+RedRabbit.Configuration.RabbitProducerOptions.ServiceKey.init -> void
+RedRabbit.Configuration.RetryPolicy
+RedRabbit.Configuration.RetryPolicy.Delays.get -> System.Collections.Generic.IReadOnlyList<System.TimeSpan>!
+RedRabbit.Configuration.RetryPolicy.GetRetryDelay(int deliveryCount) -> System.TimeSpan?
+RedRabbit.Configuration.RetryPolicy.MaxRetries.get -> int
+RedRabbit.Configuration.RetryPolicy.RetryPolicy(RedRabbit.Configuration.RabbitConsumerOptions! options) -> void
+RedRabbit.Configuration.RetryPolicy.ShouldRetry(int deliveryCount) -> bool
+RedRabbit.Configuration.TlsOptions
+RedRabbit.Configuration.TlsOptions.AllowUnknownCAs.get -> bool
+RedRabbit.Configuration.TlsOptions.AllowUnknownCAs.init -> void
+RedRabbit.Configuration.TlsOptions.CaCertificatePath.get -> string?
+RedRabbit.Configuration.TlsOptions.CaCertificatePath.init -> void
+RedRabbit.Configuration.TlsOptions.CertPassphrase.get -> string?
+RedRabbit.Configuration.TlsOptions.CertPassphrase.init -> void
+RedRabbit.Configuration.TlsOptions.CertPath.get -> string?
+RedRabbit.Configuration.TlsOptions.CertPath.init -> void
+RedRabbit.Configuration.TlsOptions.DisableCertificateRevocationCheck.get -> bool
+RedRabbit.Configuration.TlsOptions.DisableCertificateRevocationCheck.init -> void
+RedRabbit.Configuration.TlsOptions.Enabled.get -> bool
+RedRabbit.Configuration.TlsOptions.Enabled.init -> void
+RedRabbit.Configuration.TlsOptions.Protocol.get -> System.Security.Authentication.SslProtocols
+RedRabbit.Configuration.TlsOptions.Protocol.init -> void
+RedRabbit.Configuration.TlsOptions.ServerName.get -> string?
+RedRabbit.Configuration.TlsOptions.ServerName.init -> void
+RedRabbit.Configuration.TlsOptions.TlsOptions() -> void
+RedRabbit.Diagnostics.EventVersionAttribute
+RedRabbit.Diagnostics.EventVersionAttribute.EventName.get -> string!
+RedRabbit.Diagnostics.EventVersionAttribute.EventVersionAttribute(string! eventName, int version = 1) -> void
+RedRabbit.Diagnostics.EventVersionAttribute.Version.get -> int
+RedRabbit.Diagnostics.MessageHeaders
+RedRabbit.Diagnostics.RabbitMqActivitySource
+RedRabbit.Diagnostics.RabbitMqMetrics
+RedRabbit.Diagnostics.RabbitMqMetrics.BatchSize.get -> System.Diagnostics.Metrics.Histogram<int>!
+RedRabbit.Diagnostics.RabbitMqMetrics.BatchesDispatched.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.ChannelPoolCreated.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.ChannelPoolDiscarded.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.ChannelPoolRented.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.ChannelPoolReturned.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.ConsumeErrors.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.Consumed.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.DeadLettered.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.Dispose() -> void
+RedRabbit.Diagnostics.RabbitMqMetrics.HandlersAbandoned.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.MeterName.get -> string!
+RedRabbit.Diagnostics.RabbitMqMetrics.ProcessingDurationMs.get -> System.Diagnostics.Metrics.Histogram<double>!
+RedRabbit.Diagnostics.RabbitMqMetrics.PublishDurationMs.get -> System.Diagnostics.Metrics.Histogram<double>!
+RedRabbit.Diagnostics.RabbitMqMetrics.PublishErrors.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.Published.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Diagnostics.RabbitMqMetrics.RabbitMqMetrics(string! meterName) -> void
+RedRabbit.Diagnostics.RabbitMqMetrics.Retried.get -> System.Diagnostics.Metrics.Counter<long>!
+RedRabbit.Exceptions.AmbiguousProducerException
+RedRabbit.Exceptions.AmbiguousProducerException.AmbiguousProducerException() -> void
+RedRabbit.Exceptions.AmbiguousProducerException.AmbiguousProducerException(int producerCount, string![]! registeredKeys) -> void
+RedRabbit.Exceptions.ConnectionNotFoundException
+RedRabbit.Exceptions.ConnectionNotFoundException.ConnectionName.get -> string!
+RedRabbit.Exceptions.ConnectionNotFoundException.ConnectionNotFoundException(string! connectionName) -> void
+RedRabbit.Exceptions.EventVersionNewerThanRegisteredException
+RedRabbit.Exceptions.EventVersionNewerThanRegisteredException.EventName.get -> string!
+RedRabbit.Exceptions.EventVersionNewerThanRegisteredException.EventVersionNewerThanRegisteredException(string! eventName, int receivedVersion, int highestRegisteredVersion) -> void
+RedRabbit.Exceptions.EventVersionNewerThanRegisteredException.HighestRegisteredVersion.get -> int
+RedRabbit.Exceptions.EventVersionNewerThanRegisteredException.ReceivedVersion.get -> int
+RedRabbit.Exceptions.MessageDeserializationException
+RedRabbit.Exceptions.MessageDeserializationException.MessageDeserializationException(string! targetTypeName, System.Exception! innerException) -> void
+RedRabbit.Exceptions.MessageDeserializationException.TargetTypeName.get -> string!
+RedRabbit.Exceptions.ProducerNotFoundException
+RedRabbit.Exceptions.ProducerNotFoundException.ProducerKey.get -> string!
+RedRabbit.Exceptions.ProducerNotFoundException.ProducerNotFoundException(string! producerKey) -> void
+RedRabbit.Exceptions.PublisherConfirmTimeoutException
+RedRabbit.Exceptions.PublisherConfirmTimeoutException.ProducerKey.get -> string!
+RedRabbit.Exceptions.PublisherConfirmTimeoutException.PublisherConfirmTimeoutException(string! producerKey, System.TimeSpan timeout) -> void
+RedRabbit.Exceptions.PublisherConfirmTimeoutException.Timeout.get -> System.TimeSpan
+RedRabbit.Exceptions.PublisherNackException
+RedRabbit.Exceptions.PublisherNackException.IsReturn.get -> bool
+RedRabbit.Exceptions.PublisherNackException.ProducerKey.get -> string!
+RedRabbit.Exceptions.PublisherNackException.PublishSequenceNumber.get -> ulong
+RedRabbit.Exceptions.PublisherNackException.PublisherNackException(string! producerKey, ulong publishSequenceNumber, bool isReturn, System.Exception? innerException = null) -> void
+RedRabbit.Exceptions.RabbitMqConfigurationException
+RedRabbit.Exceptions.RabbitMqConfigurationException.RabbitMqConfigurationException(string! message) -> void
+RedRabbit.Exceptions.RabbitMqConfigurationException.RabbitMqConfigurationException(string! message, System.Exception! inner) -> void
+RedRabbit.Exceptions.RabbitMqException
+RedRabbit.Exceptions.RabbitMqException.RabbitMqException() -> void
+RedRabbit.Exceptions.RabbitMqException.RabbitMqException(string! message) -> void
+RedRabbit.Exceptions.RabbitMqException.RabbitMqException(string! message, System.Exception? innerException) -> void
+RedRabbit.Extensions.EventUpgraderExtensions
+RedRabbit.Extensions.HealthCheckExtensions
+RedRabbit.Extensions.HealthCheckExtensions.extension(Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder!)
+RedRabbit.Extensions.HealthCheckExtensions.extension(Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder!).AddRabbitMq(string! connectionName, string? name = null, Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus? failureStatus = null, string![]? tags = null) -> Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder!
+RedRabbit.Extensions.HealthCheckExtensions.extension(Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder!).AddRabbitMqAll(string? name = null, Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus? failureStatus = null, string![]? tags = null) -> Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder!
+RedRabbit.Extensions.RabbitHandlerExtensions
+RedRabbit.Extensions.RabbitMqBuilder
+RedRabbit.Extensions.RabbitMqBuilder.WithInstrumentationName(string! name) -> RedRabbit.Extensions.RabbitMqBuilder!
+RedRabbit.Extensions.RabbitMqBuilder.WithJsonSerializer(System.Action<System.Text.Json.JsonSerializerOptions!>! configure) -> RedRabbit.Extensions.RabbitMqBuilder!
+RedRabbit.Extensions.RabbitMqBuilder.WithSerializer(RedRabbit.Abstractions.IMessageSerializer! serializer) -> RedRabbit.Extensions.RabbitMqBuilder!
+RedRabbit.Extensions.RabbitMqBuilder.WithSerializer<TSerializer>() -> RedRabbit.Extensions.RabbitMqBuilder!
+RedRabbit.Extensions.ServiceCollectionExtensions
+RedRabbit.Extensions.ServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!)
+RedRabbit.Extensions.ServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddRabbitMQ(Microsoft.Extensions.Configuration.IConfiguration! configuration, string? sectionName = null, System.Action<RedRabbit.Extensions.RabbitMqBuilder!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RedRabbit.Extensions.ServiceCollectionExtensions.extension(Microsoft.Extensions.DependencyInjection.IServiceCollection!).AddRabbitMQ(System.Action<RedRabbit.Configuration.RabbitMqSettings!>! configureSettings, System.Action<RedRabbit.Extensions.RabbitMqBuilder!>? configureBuilder = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.ContentType.get -> string!
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.Deserialize(System.ReadOnlyMemory<byte> data, System.Type! type) -> object?
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.Deserialize<T>(System.ReadOnlyMemory<byte> data) -> T?
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.DeserializeEnvelope(System.ReadOnlyMemory<byte> data) -> RedRabbit.Abstractions.MessageEnvelope?
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.DeserializeWithPayload(System.ReadOnlyMemory<byte> data) -> (RedRabbit.Abstractions.MessageEnvelope! Envelope, System.Text.Json.JsonElement Payload)?
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.Serialize<T>(T message) -> System.ReadOnlyMemory<byte>
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.Serialize<T>(T message, string! eventTypeName, int eventVersion) -> System.ReadOnlyMemory<byte>
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.SystemTextJsonSerializer() -> void
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.SystemTextJsonSerializer(Microsoft.Extensions.Logging.ILoggerFactory? loggerFactory) -> void
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.SystemTextJsonSerializer(System.Text.Json.JsonSerializerOptions! options) -> void
+RedRabbit.Infrastructure.Serialization.SystemTextJsonSerializer.SystemTextJsonSerializer(System.Text.Json.JsonSerializerOptions! options, Microsoft.Extensions.Logging.ILoggerFactory? loggerFactory) -> void
+const RedRabbit.Configuration.RabbitMqArgs.AlternateExchange = "alternate-exchange" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.DeadLetterExchange = "x-dead-letter-exchange" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.DeadLetterRoutingKey = "x-dead-letter-routing-key" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.DeliveryLimit = "x-delivery-limit" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.Expires = "x-expires" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.MaxLength = "x-max-length" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.MaxLengthBytes = "x-max-length-bytes" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.MaxPriority = "x-max-priority" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.MessageTtl = "x-message-ttl" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.Overflow = "x-overflow" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.OverflowBehaviors.DropHead = "drop-head" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.OverflowBehaviors.RejectPublish = "reject-publish" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.OverflowBehaviors.RejectPublishDlx = "reject-publish-dlx" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.QueueMasterLocator = "x-queue-master-locator" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.QueueType = "x-queue-type" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.QueueTypes.Classic = "classic" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.QueueTypes.Quorum = "quorum" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.QueueTypes.Stream = "stream" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.QuorumInitialGroupSize = "x-quorum-initial-group-size" -> string!
+const RedRabbit.Configuration.RabbitMqArgs.SingleActiveConsumer = "x-single-active-consumer" -> string!
+const RedRabbit.Configuration.RabbitMqSettings.DefaultInstrumentationName = "RabbitMQ" -> string!
+const RedRabbit.Configuration.RabbitMqSettings.SectionName = "RabbitMQ" -> string!
+const RedRabbit.Diagnostics.MessageHeaders.CorrelationId = "x-correlation-id" -> string!
+const RedRabbit.Diagnostics.MessageHeaders.DeliveryCount = "redrabbit-delivery-count" -> string!
+const RedRabbit.Diagnostics.MessageHeaders.EventType = "x-event-type" -> string!
+const RedRabbit.Diagnostics.MessageHeaders.EventVersion = "x-event-version" -> string!
+const RedRabbit.Diagnostics.MessageHeaders.MessageId = "x-message-id" -> string!
+const RedRabbit.Diagnostics.MessageHeaders.PublishedAt = "x-published-at" -> string!
+const RedRabbit.Diagnostics.MessageHeaders.PublisherName = "x-publisher-name" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.DestinationKindExchange = "exchange" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.DestinationKindQueue = "queue" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.OperationProcess = "process" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.OperationPublish = "publish" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.OperationReceive = "receive" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.ProcessActivityName = "{event-type} process" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.PublishActivityName = "{event-type} publish" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.ReceiveActivityName = "{event-type} receive" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.SystemRabbitMq = "rabbitmq" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagErrorType = "error.type" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingConsumerKey = "messaging.consumer.key" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingConversationId = "messaging.conversation_id" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingDeliveryAttempt = "messaging.delivery_attempt" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingDestinationKind = "messaging.destination.kind" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingDestinationName = "messaging.destination.name" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingEventName = "messaging.event.name" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingMessageId = "messaging.message.id" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingOperation = "messaging.operation" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingRabbitmqRoutingKey = "messaging.rabbitmq.routing_key" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingServiceKey = "messaging.service.key" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TagMessagingSystem = "messaging.system" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TraceParentHeader = "traceparent" -> string!
+const RedRabbit.Diagnostics.RabbitMqActivitySource.TraceStateHeader = "tracestate" -> string!
+const RedRabbit.Diagnostics.RabbitMqMetrics.TagAttempt = "attempt" -> string!
+const RedRabbit.Diagnostics.RabbitMqMetrics.TagConsumerKey = "consumer_key" -> string!
+const RedRabbit.Diagnostics.RabbitMqMetrics.TagDlqName = "dlq_name" -> string!
+const RedRabbit.Diagnostics.RabbitMqMetrics.TagErrorType = "error_type" -> string!
+const RedRabbit.Diagnostics.RabbitMqMetrics.TagEventType = "event_type" -> string!
+const RedRabbit.Diagnostics.RabbitMqMetrics.TagExchange = "exchange" -> string!
+const RedRabbit.Diagnostics.RabbitMqMetrics.TagFlushReason = "flush_reason" -> string!
+const RedRabbit.Diagnostics.RabbitMqMetrics.TagProducerKey = "producer_key" -> string!
+const RedRabbit.Diagnostics.RabbitMqMetrics.TagQueue = "queue" -> string!
+override RedRabbit.Abstractions.PublishOptions.Equals(object? obj) -> bool
+override RedRabbit.Abstractions.PublishOptions.GetHashCode() -> int
+override RedRabbit.Abstractions.PublishOptions.ToString() -> string!
+override RedRabbit.Configuration.RabbitConsumerOptions.Equals(object? obj) -> bool
+override RedRabbit.Configuration.RabbitConsumerOptions.GetHashCode() -> int
+override RedRabbit.Configuration.RabbitConsumerOptions.ToString() -> string!
+static RedRabbit.Abstractions.PublishOptions.operator !=(RedRabbit.Abstractions.PublishOptions? left, RedRabbit.Abstractions.PublishOptions? right) -> bool
+static RedRabbit.Abstractions.PublishOptions.operator ==(RedRabbit.Abstractions.PublishOptions? left, RedRabbit.Abstractions.PublishOptions? right) -> bool
+static RedRabbit.Configuration.RabbitConsumerOptions.operator !=(RedRabbit.Configuration.RabbitConsumerOptions? left, RedRabbit.Configuration.RabbitConsumerOptions? right) -> bool
+static RedRabbit.Configuration.RabbitConsumerOptions.operator ==(RedRabbit.Configuration.RabbitConsumerOptions? left, RedRabbit.Configuration.RabbitConsumerOptions? right) -> bool
+static RedRabbit.Diagnostics.RabbitMqActivitySource.IsInitialized.get -> bool
+static RedRabbit.Diagnostics.RabbitMqActivitySource.Source.get -> System.Diagnostics.ActivitySource!
+static RedRabbit.Diagnostics.RabbitMqActivitySource.SourceName.get -> string!
+static RedRabbit.Exceptions.RabbitMqConfigurationException.DuplicateConnectionName(string! name) -> RedRabbit.Exceptions.RabbitMqConfigurationException!
+static RedRabbit.Exceptions.RabbitMqConfigurationException.DuplicateConsumerKey(string! key) -> RedRabbit.Exceptions.RabbitMqConfigurationException!
+static RedRabbit.Exceptions.RabbitMqConfigurationException.DuplicateProducerKey(string! key) -> RedRabbit.Exceptions.RabbitMqConfigurationException!
+static RedRabbit.Exceptions.RabbitMqConfigurationException.MissingConnection(string! producerOrConsumer, string! connectionName) -> RedRabbit.Exceptions.RabbitMqConfigurationException!
+static RedRabbit.Extensions.EventUpgraderExtensions.AddEventUpgrader<TUpgrader>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static RedRabbit.Extensions.HealthCheckExtensions.AddRabbitMq(this Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder! builder, string! connectionName, string? name = null, Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus? failureStatus = null, string![]? tags = null) -> Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder!
+static RedRabbit.Extensions.HealthCheckExtensions.AddRabbitMqAll(this Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder! builder, string? name = null, Microsoft.Extensions.Diagnostics.HealthChecks.HealthStatus? failureStatus = null, string![]? tags = null) -> Microsoft.Extensions.DependencyInjection.IHealthChecksBuilder!
+static RedRabbit.Extensions.RabbitHandlerExtensions.AddBatchRabbitHandler<THandler>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! consumerKey) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static RedRabbit.Extensions.RabbitHandlerExtensions.AddRabbitHandler<THandler>(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, string! consumerKey) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static RedRabbit.Extensions.ServiceCollectionExtensions.AddRabbitMQ(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, Microsoft.Extensions.Configuration.IConfiguration! configuration, string? sectionName = null, System.Action<RedRabbit.Extensions.RabbitMqBuilder!>? configure = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!
+static RedRabbit.Extensions.ServiceCollectionExtensions.AddRabbitMQ(this Microsoft.Extensions.DependencyInjection.IServiceCollection! services, System.Action<RedRabbit.Configuration.RabbitMqSettings!>! configureSettings, System.Action<RedRabbit.Extensions.RabbitMqBuilder!>? configureBuilder = null) -> Microsoft.Extensions.DependencyInjection.IServiceCollection!

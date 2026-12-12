@@ -30,6 +30,12 @@
 	  <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.3" />
 	  <PackageReference Include="Microsoft.Extensions.Options" Version="8.0.2" />
 	  <PackageReference Include="RabbitMQ.Client" Version="7.3.0" />
+	  <PackageReference Include="Microsoft.CodeAnalysis.PublicApiAnalyzers" Version="5.6.0" PrivateAssets="all" IncludeAssets="runtime; build; native; contentfiles; analyzers; buildtransitive" />
+	</ItemGroup>
+	<ItemGroup>
+		<!-- Public API baseline (RR-Q02): any public API change must be recorded in PublicAPI.Unshipped.txt. -->
+		<AdditionalFiles Include="PublicAPI.Shipped.txt" />
+		<AdditionalFiles Include="PublicAPI.Unshipped.txt" />
 	</ItemGroup>
 	<ItemGroup>
 		<None Include="..\README.md" Pack="true" PackagePath="\" Visible="false" />
